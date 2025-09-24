@@ -1,0 +1,156 @@
+/* Fuentes personalizadas */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS para temas */
+:root {
+  /* Variables de tema ADT */
+  --adt-primary: #0066cc;
+  --adt-secondary: #004499;
+  --adt-accent: #ff6b35;
+  --adt-bg: #ffffff;
+  --adt-surface: #f8fafc;
+  --adt-text: #1e293b;
+  --adt-text-secondary: #64748b;
+  
+  /* Variables de tema Movistar */
+  --movistar-primary: #00a651;
+  --movistar-secondary: #008542;
+  --movistar-accent: #0066cc;
+  --movistar-bg: #ffffff;
+  --movistar-surface: #f0f9ff;
+  --movistar-text: #1e293b;
+  --movistar-text-secondary: #64748b;
+  
+
+}
+
+/* Reset y estilos base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Clases de utilidad personalizadas */
+@layer utilities {
+  /* Temas */
+  .theme-adt {
+    --primary: var(--adt-primary);
+    --secondary: var(--adt-secondary);
+    --accent: var(--adt-accent);
+    --bg: var(--adt-bg);
+    --surface: var(--adt-surface);
+    --text: var(--adt-text);
+    --text-secondary: var(--adt-text-secondary);
+  }
+  
+  .theme-movistar {
+    --primary: var(--movistar-primary);
+    --secondary: var(--movistar-secondary);
+    --accent: var(--movistar-accent);
+    --bg: var(--movistar-bg);
+    --surface: var(--movistar-surface);
+    --text: var(--movistar-text);
+    --text-secondary: var(--movistar-text-secondary);
+  }
+  
+
+  
+  /* Colores temáticos */
+  .bg-theme {
+    background-color: var(--bg);
+  }
+  
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  
+  .text-theme {
+    color: var(--text);
+  }
+  
+  .text-theme-secondary {
+    color: var(--text-secondary);
+  }
+  
+  .border-theme {
+    border-color: var(--text-secondary);
+    border-opacity: 0.2;
+  }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* Animaciones personalizadas */
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fondos tenues para formularios - Más visibles */
+.form-background-adt {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.078) 0%, 
+    rgba(147, 197, 253, 0.12) 50%, 
+    rgba(219, 234, 254, 0.08) 100%
+  );
+}
+
+.form-background-movistar {
+  background: linear-gradient(135deg, 
+    rgba(17, 238, 98, 0.185) 0%, 
+    rgba(134, 239, 173, 0.233) 30%,
+    rgba(59, 131, 246, 0.171) 70%,
+    rgba(191, 219, 254, 0.253) 100%
+  );
+}
